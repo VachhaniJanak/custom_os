@@ -206,6 +206,17 @@ def sync_userprograms(arch: str):
         # Verify /bin directory.
         bin_directory = mount_point / "bin"
 
+        if mounted and not bin_directory.exists():
+            # Create /bin if it doesn't exist.
+            run_command(
+                [
+                    "sudo",
+                    "mkdir",
+                    "-p",
+                    str(bin_directory),
+                ]
+            )
+
         if not bin_directory.is_dir():
             raise RuntimeError(f"/bin missing in root filesystem: {bin_directory}")
 
